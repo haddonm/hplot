@@ -7,12 +7,14 @@
 templateplot()
 }
 \value{
-nothing but does write a template plot to the console
+nothing but does write template R plot CODE to the console
 }
 \description{
 templateplot is used to draft a plotting function that plays 
-    well with the makehtml R package. It write the template to the console 
-    ready to be copied over to an R file.
+    well with R and the makehtml R package. It writes the template to the 
+    console ready to be copied over to an R file. The intent is the user
+    modifies it to whatever code they want but the basics are already
+    there.
 }
 \examples{
 templateplot()

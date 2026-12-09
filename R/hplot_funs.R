@@ -1775,18 +1775,21 @@ setplot <- function() {
   cat('\n')
   cat('legend(0,0.45,c("True Mean","Precise","Imprecise"),col=c(4,1,2),
       lwd=3,bty="n",cex=1.0) \n')
-  cat('mtext("label",side=2,outer=T,line=0.0,font=7,cex=1.0) \n')
+  cat('mtext("label",side=2,outer=TRUE,line=0.0,font=7,cex=1.0) \n')
   cat('\n')
   cat('#dev.off() \n')
   cat('#graphics.off() \n')
 } # end of set_plot
 
 #' @title templateplot write a plot function template to the console
+#' 
 #' @description templateplot is used to draft a plotting function that plays 
-#'     well with the makehtml R package. It write the template to the console 
-#'     ready to be copied over to an R file.
+#'     well with R and the makehtml R package. It writes the template to the 
+#'     console ready to be copied over to an R file. The intent is the user
+#'     modifies it to whatever code they want but the basics are already
+#'     there.
 #'
-#' @returns nothing but does write a template plot to the console
+#' @returns nothing but does write template R plot CODE to the console
 #' @export
 #'
 #' @examples
@@ -1795,28 +1798,30 @@ templateplot <- function() {
   cat("\n")
   cat("#' @title plotname  \n")
   cat("#' \n")
-  cat("#' @param x the input data \n")
+  cat("#' @param x the input x-axis data \n")
+  cat("#' @param y the input y-axis data \n")
   cat("#' @param analysis perhaps the name of the analysis or subdirectory \n")
   cat("#' @param rundir default = '', rundir is full path to a directory \n")
   cat("#' @param console default = TRUE, plot will go to the console \n")
-  cat("#' @param ... other potential inputs, names of columns in x etc \n")
+  cat("#' @param ... other potential inputs, used in teh plot code, etc \n")
   cat("#' \n")
   cat("#' @returns invisibly the filename, which might be '' \n")
   cat("#' @export \n")
   cat("#' \n")
   cat("#' @examples \n")
-  cat("#' # think of something \n")
-  cat("plotname <- function(x,analysis,rundir='',console=TRUE,...) { \n")
-  cat("  \n")
+  cat("#' # syntax: plotname(x,y,'analysis',rundir='',console=TRUE) \n")
+  cat("plotname <- function(x,y,analysis,rundir='',console=TRUE,...) { \n")
+  cat("  oldpar <- par(no.readonly=TRUE) \n")
+  cat("  on.exit(par(oldpar)) \n")
   cat("  filen <- '' \n")
   cat("  if (!console) { \n")
   cat("    fileout <- paste0(analysis,'_description_desc2.png') \n")
   cat("    filen <- pathtopath(rundir,fileout) \n")
   cat("  } \n")
-  cat("  plotprep(width=7,height=6,newdev=FALSE,filename=filen,verbose=FALSE) \n")
-  cat("  parset(plots=c(1,1),cex=1.0,margin=c(0.3,0.45,0.1,0.1)) \n")
-  cat("  maxy <- getmax(x$y) \n")
-  cat("  plot(x$yrs,x$y[1],type='l',lwd=2,col=1,xlab='', \n")
+  cat("  plotprep(width=9,height=5,newdev=FALSE,filename=filen,verbose=FALSE) \n")
+  cat("  parset(plots=c(1,1),cex=1.0,margin=c(0.5,0.5,0.1,0.1)) \n")
+  cat("  maxy <- getmax(y) \n")
+  cat("  plot(x,y,type='l',lwd=2,col=1,xlab='', \n")
   cat("       ylab=' ',ylim=c(0,maxy),yaxs='i',panel.first=grid) \n")
   cat("  legend('topleft',legend=names,col=c(1:length(names)),lwd=3,bty='n',cex=1.0) \n")
   cat(" \n")
