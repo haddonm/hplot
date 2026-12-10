@@ -1460,6 +1460,61 @@ plotxyy <- function(x1,x2=x1,y1,y2,xlab="",ylab1="",ylab2="",cex=0.85,fnt=7,
   grid(ny=0)
 } # end of plotxyy
 
+#' @title plotresiduals as deviates from centre line
+#' 
+#' @description It is a common task to plot the residual from some model fit.
+#'     This function provides a generic means of doing that.
+#' 
+#' @param x the input x-axis data, must be a vector the same length as the 
+#'     number of values or nrow of the y values 
+#' @param y the input y-axis data, can be a matrix 
+#' @param label perhaps the name of the analysis or subdirectory 
+#' @param rundir default = '', rundir is full path to a directory 
+#' @param console default = TRUE, plot will go to the console, otherwise will
+#'     be saved as a label_residuals.png file in rundir 
+#' @param legpos position of the legend, 'topleft', 'topright', etc.
+#' @param defpar should plotprep and parset be called, default = TRUE. If
+#'     using within a multipane plot, set = FALSE
+#' @param ... other potential inputs, used in the plot code, etc 
+#' 
+#' @returns invisibly the filename, which might be '' 
+#' @export 
+#' 
+#' @examples 
+#' # syntax: plotname(x,y,'analysis',rundir='',console=TRUE) 
+#' # x=yrs; y=devs;label="RecDevs_Lammda_60_vs_75";rundir=resdir
+#' # console=TRUE;legpos="topleft"
+plotresiduals <- function(x,y,label,rundir='',console=TRUE,legpos="topleft",
+                          defpar=TRUE,...) { 
+  oldpar <- par(no.readonly=TRUE) 
+  on.exit(par(oldpar)) 
+  filen <- '' 
+  if (!console) { 
+    fileout <- paste0(label,'_residuals.png') 
+    filen <- pathtopath(rundir,fileout) 
+  } 
+  nscen <- ncol(y)
+  if (defpar) {
+    plotprep(width=9,height=5,newdev=FALSE,filename=filen,verbose=FALSE) 
+    parset(plots=c(1,1),cex=1.0,margin=c(0.5,0.5,0.1,0.1)) 
+  }
+  maxy <- getmax(y) 
+  miny <- getmin(y)
+  plot(x,y[,1],type='p',pch=16,col=1,xlab='', 
+       ylab=label,ylim=c(miny,maxy),yaxs='i',panel.first=grid)
+  lines(x,y[,1],lwd=1,col=1)
+  abline(h=1.0,lwd=1,col=1)
+  if (nscen > 1) {
+    for (scen in 2:nscen) {
+      points(x,y[,scen],pch=16,col=scen,cex=1.0)
+      lines(x,y[,scen],lwd=1,col=scen)      
+    }
+    legend(legpos,legend=colnames(y),col=c(1:nscen),lwd=3,bty='n',cex=1.0)     
+  }
+  if ((!console) & (defpar)) dev.off() 
+  return(invisible(filen)) 
+} # end of plotresiduals
+
 #' @title pltregcol colours the plot region of a base R plot using panel.first
 #' 
 #' @description pltregcol is used to fill in the plot area with a neutral grey 
